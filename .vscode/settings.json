@@ -1,0 +1,25 @@
+{
+  // 本文件属于多根工作区的 folder「D:/frontend/Code/Python」，只对该目录生效。
+  // 注意：D:\frontend\.vscode\settings.json 在当前多根工作区里【不生效】，
+  //      因为 D:/frontend 本身不是 workspace folder。
+
+  // 语言级：Python 用 Ruff 格式化
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "explicit",
+      "source.fixAll.ruff": "explicit"
+    }
+  },
+
+  // 用扩展自带的 ruff（0.17.6），不去 Python 环境里找
+  "ruff.importStrategy": "useBundled",
+  // 直接指定解释器，绕开 ms-python 的环境检测（它的 pet.exe 缺失，configure 每次超时 30s）
+  "ruff.interpreter": ["D:\\frontend\\Code\\Python\\.venv\\Scripts\\python.exe"],
+  "ruff.logLevel": "debug",
+
+  // 解释器指向本项目的 .venv，不要用系统 Python314
+  "python.defaultInterpreterPath": "D:\\frontend\\Code\\Python\\.venv\\Scripts\\python.exe"
+}

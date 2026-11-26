@@ -1,0 +1,125 @@
+{
+  "folders": [
+	{
+		"path": "../../Node"
+	},
+	{
+		"path": "../../nodeDemo"
+	},
+	{
+		"path": "../../react"
+	},
+	{
+		"path": ".."
+	},
+	{
+		"path": "../../project/recycling-backend"
+	},
+	{
+		"path": "../../VUE_content/project/baoer-oa-ts"
+	}
+],
+  "settings": {
+    "workbench.colorTheme": "Dracula Theme",
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.list.smoothScrolling": true,
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.wrapTabs": true,
+    "workbench.editor.tabSizing": "shrink",
+    "workbench.tree.indent": 16,
+    "explorer.confirmDelete": false,
+    "explorer.compactFolders": false,
+    "workbench.editor.revealIfOpen": true,
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontFamily": "'JetBrains Mono', monospace",
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.scrollback": 10000,
+    "terminal.integrated.gpuAcceleration": "off",
+    "debug.showBreakpointsInOverviewRuler": true,
+    "window.autoDetectColorScheme": false,
+    "git.confirmSync": false,
+    "extensions.ignoreRecommendations": true,
+    "workbench.colorCustomizations": {
+      "editor.background": "#282a36e6",
+      "editor.foreground": "#f8f8f2",
+      "editorLineNumber.foreground": "#6272a4",
+      "editorLineNumber.activeForeground": "#f8f8f2",
+      "editor.selectionBackground": "#44475a",
+      "editor.lineHighlightBackground": "#44475a",
+      "editorIndentGuide.background1": "#44475a",
+      "editorIndentGuide.activeBackground1": "#6272a4",
+      "editorPane.background": "#282a36e6",
+      "editorGroupHeader.tabsBackground": "#282a3600",
+      "editorGroupHeader.noTabsBackground": "#282a3600",
+      "editorStickyScroll.background": "#282a36e6",
+      "editorStickyScrollGutter.background": "#282a36e6",
+      "tab.activeBackground": "#282a3600",
+      "tab.unfocusedActiveBackground": "#282a3600",
+      "tab.inactiveBackground": "#191a21cc",
+      "tab.unfocusedInactiveBackground": "#191a21cc",
+      "tab.border": "#191a21",
+      "sideBar.background": "#191a21cc",
+      "sideBar.foreground": "#f8f8f2",
+      "sideBarTitle.background": "#191a21cc",
+      "sideBarStickyScroll.background": "#191a21cc",
+      "activityBar.background": "#191a21cc",
+      "activityBar.foreground": "#f8f8f2",
+      "activityBarBadge.background": "#ff79c6",
+      "panel.background": "#191a2100",
+      "panelStickyScroll.background": "#191a2100",
+      "breadcrumb.background": "#282a3600",
+      "breadcrumb.foreground": "#6272a4",
+      "breadcrumb.activeSelectionForeground": "#f8f8f2",
+      "inlineChat.background": "#1e1f29e6",
+      "editorWidget.background": "#1e1f29e6",
+      "editorHoverWidget.background": "#1e1f29e6",
+      "editorSuggestWidget.background": "#1e1f29e6",
+      "notifications.background": "#1e1f29e6",
+      "notificationCenterHeader.background": "#1e1f29e6",
+      "menu.background": "#1e1f29e6",
+      "quickInput.background": "#1e1f29e6",
+      "editorGutter.background": "#282a3600"
+    },
+    "editor.tokenColorCustomizations": {
+      "[Dracula Theme]": {
+        "comments": "#6272a4",
+        "strings": "#f1fa8c",
+        "keywords": "#ff79c6",
+        "numbers": "#bd93f9",
+        "types": "#8be9fd",
+        "functions": "#50fa7b",
+        "variables": "#f8f8f2",
+        "textMateRules": [
+          {
+            "scope": "comment.line",
+            "settings": {
+              "fontStyle": "italic"
+            }
+          },
+          {
+            "scope": "keyword.control",
+            "settings": {
+              "fontStyle": "bold"
+            }
+          },
+          {
+            "scope": "entity.name.function",
+            "settings": {
+              "fontStyle": "italic"
+            }
+          },
+          {
+            "scope": "support.function",
+            "settings": {
+              "fontStyle": "italic"
+            }
+          }
+        ]
+      }
+    },
+    "liveServer.settings.CustomBrowser": "chrome",
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "liveServer.settings.multiRootWorkspaceName": "nodeDemo",
+    "liveServer.settings.port": 5522
+  }
+}

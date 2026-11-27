@@ -10,13 +10,15 @@ Python 版本要求：3.14
 
 from .utils import format_price
 
+
 class Product:
-    def __init__(self,name:str,price:float) -> None:
+    def __init__(self, name: str, price: float) -> None:
         self.name = name
         self.price = price
 
     def label(self) -> str:
         return f"{self.name} {format_price(self.price)}"
 
+
 if __name__ == "__main__":
-    print(Product("键盘",199.0).label())
+    print(Product("键盘", 199.0).label())

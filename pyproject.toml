@@ -8,3 +8,8 @@ dependencies = []
 dev = [
     "ruff>=0.17.6",
 ]
+
+[tool.uv.workspace]
+members = [
+
+]

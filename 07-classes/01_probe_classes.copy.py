@@ -156,7 +156,7 @@ def probe_abstract() -> None:
 
     c = Circle(2)
     print(f"Circle(2).area()     = {c.area():.2f}")
-    print(f"Corcle(2).describe() = {c.describe()}")
+    print(f"Circle(2).describe() = {c.describe()}")
 
     try:
         Shape()  # type: ignore[abstract]

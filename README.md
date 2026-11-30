@@ -38,10 +38,15 @@ python-code/
 │   ├── 01_probe_modules.py
 │   ├── 01_probe_modules_copy.py
 │   ├── demo_name_guard.py
+│   ├── practice_08.py
 │   └── mypkg/          # 示例包
 │       ├── __init__.py
 │       ├── models.py
 │       └── utils.py
+├── 09-errors-io/       # 异常处理与文件IO
+│   ├── 01_probe_errors.py
+│   ├── 01_probe_errors_copy.py
+│   └── practice_09.py
 ├── demo/               # 演示代码
 └── pyproject.toml      # 项目配置
 ```
@@ -56,6 +61,7 @@ python-code/
 - **装饰器**：装饰器原理、functools.wraps、带参数装饰器、计时器
 - **类**：初始化、私有属性、类属性、dataclass、抽象类、属性、MRO
 - **模块**：导入机制、__name__ 守卫、相对导入、包结构
+- **异常与IO**：异常捕获、自定义异常、上下文管理器、文件读写、JSON处理
 
 ## 运行方式
 
@@ -65,10 +71,12 @@ python-code/
 # 运行探针文件
 python 01-basics/01_probe.py
 python 02-sequences/01_probe_sequences.py
+python 09-errors-io/01_probe_errors.py
 
 # 运行练习文件
 python 01-basics/practice_02.py
 python 05-functions/practice_05.py
+python 09-errors-io/practice_09.py
 ```
 
 ## 练习说明

@@ -24,7 +24,6 @@ class User:
     def greet(self) -> str:
         return f"我是 {self.name},{self.age} 岁"
 
-
 def probe_init() -> None:
     print(SEP, "A. __init__ 与 self", SEP)
 

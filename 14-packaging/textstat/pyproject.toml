@@ -1,0 +1,48 @@
+[project]
+name = "textstat"
+version = "0.1.0"
+description = "极简词频统计工具（toy project，用于演示打包）"
+readme = "README.md"
+authors = [
+    { name = "孙石磊", email = "sunsl_code@qq.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+# 这一行是「装完就有 textstat 命令」的关键：
+# 命令名 = "包路径:函数"，函数的返回值当退出码
+[project.scripts]
+textstat = "textstat.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.15,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# ---------- 工具链配置：三段各管一件事 ----------
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# RUF001/002/003 检查「有歧义的全角标点」，对中文注释是纯误报。
+# 只要项目里有中文 docstring / 注释，这三条必须关掉。
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+# src 布局下不装包也能 import：把 src 加进 sys.path
+pythonpath = ["src"]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+include = ["src", "tests"]

@@ -1,0 +1,54 @@
+[project]
+name = "todoapi"
+version = "0.1.0"
+description = "第十五课示例：带运行时校验、带测试的最小 REST API"
+readme = "README.md"
+authors = [
+    { name = "孙石磊", email = "sunsl_code@qq.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.1",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+todoapi = "todoapi.__main__:run"
+
+[build-system]
+requires = ["uv_build>=0.11.15,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "httpx2>=2.17.1",
+]
+
+# ---------- 工具链 ----------
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# 中文注释项目必须关掉这三条，见第十四课
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+pythonpath = ["src"]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+
+# 测试代码要处理 JSON（本质是动态的，json() 返回 Any），
+# 强制收窄收益低、噪音大。src 仍然保持严格。
+[[tool.basedpyright.executionEnvironments]]
+root = "tests"
+reportAny = "none"

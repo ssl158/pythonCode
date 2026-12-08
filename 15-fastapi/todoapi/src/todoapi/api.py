@@ -30,8 +30,8 @@ StoreDep = Annotated[TodoStore, Depends(get_store)]
 
 
 @router.get("", response_model=list[Todo])
-def list_todos(store: StoreDep) -> list[Todo]:
-    return store.list_all()
+def list_todos(store: StoreDep, done: bool | None = None) -> list[Todo]:
+    return store.list_all(done=done)
 
 
 @router.post("", response_model=Todo, status_code=status.HTTP_201_CREATED)

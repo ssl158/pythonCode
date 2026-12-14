@@ -7,13 +7,30 @@ api 层只管 HTTP，存储细节全在这里。
 
 from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import Select, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from .db import SessionLocal
 from .models import Todo, TodoCreate, TodoUpdate
 from .orm import TodoRow
+
+
+def _list_stmt(
+    owner: str,
+    done: bool | None,
+    limit: int,
+    offset: int,
+) -> Select[TodoRow]:
+    """拼装 list_all 的查询语句。
+
+    抽成模块级函数是为了能被测试直接检查（分页必须有确定的 ORDER BY，
+    而 SQLite 缺 ORDER BY 时仍按 rowid 返回，行为断言测不出差异）。
+    """
+    stmt = select(TodoRow).where(TodoRow.owner == owner)
+    if done is not None:
+        stmt = stmt.where(TodoRow.done == done)
+    return stmt.order_by(TodoRow.id).limit(limit).offset(offset)
 
 
 class TodoNotFoundError(KeyError):
@@ -24,67 +41,83 @@ class TodoTitleExistsError(ValueError):
     """标题已存在。ValueError 子类 —— 语义是「值不合法」，不是「找不到」。"""
 
 
+def _is_title_conflict(err: IntegrityError) -> bool:
+    orig = err.orig
+    if getattr(orig, "sqlstate", None) == "23505":
+        # PG：消息形如 duplicate key ... constraint "ix_todos_title"
+        return "ix_todos_title" in str(orig)
+    if getattr(orig, "sqlite_errorname", None) == "SQLITE_CONSTRAINT_UNIQUE":
+        # SQLite：消息形如 UNIQUE constraint failed: todos.title
+        return "todos.title" in str(orig)
+    return False
+
+
 class TodoStore:
-    def __init__(self, session_factory: sessionmaker[Session] = SessionLocal) -> None:
+    def __init__(self, session_factory: async_sessionmaker[AsyncSession] = SessionLocal) -> None:
         self._session_factory = session_factory
 
-    def list_all(self, done: bool | None = None) -> list[Todo]:
-        with self._session_factory() as session:
-            stmt = select(TodoRow)
-            if done is not None:
-                stmt = stmt.where(TodoRow.done == done)
-            return [Todo.model_validate(r, from_attributes=True) for r in session.scalars(stmt)]
+    async def list_all(
+        self,
+        owner: str,
+        done: bool | None = None,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> list[Todo]:
+        async with self._session_factory() as session:
+            rows = await session.scalars(_list_stmt(owner, done, limit, offset))
+            return [Todo.model_validate(r, from_attributes=True) for r in rows]
 
-    def get(self, todo_id: int) -> Todo:
-        with self._session_factory() as session:
-            row = session.get(TodoRow, todo_id)
-            if row is None:
+    async def get(self, todo_id: int, owner: str) -> Todo:
+        async with self._session_factory() as session:
+            row = await session.get(TodoRow, todo_id)
+            if row is None or row.owner != owner:
                 raise TodoNotFoundError(todo_id)
             return Todo.model_validate(row, from_attributes=True)
 
-    def create(self, data: TodoCreate) -> Todo:
+    async def create(self, data: TodoCreate, owner: str) -> Todo:
         row = TodoRow(
             title=data.title,
             done=data.done,
             priority=data.priority,
             created_at=datetime.now(UTC),
+            due_date=data.due_date,
+            owner=owner,
         )
-        with self._session_factory() as session:
+        async with self._session_factory() as session:
             try:
                 session.add(row)
-                session.commit()
+                await session.commit()
             except IntegrityError as err:
-                session.rollback()
-                if "UNIQUE constraint failed" in str(err.orig):
+                await session.rollback()
+                if _is_title_conflict(err):
                     raise TodoTitleExistsError(f"标题'{data.title}'已存在") from err
+
                 raise
             return Todo.model_validate(row, from_attributes=True)
 
-    def update(self, todo_id: int, data: TodoUpdate) -> Todo:
-        with self._session_factory() as session:
-            row = session.get(TodoRow, todo_id)
-            if row is None:
+    async def update(self, todo_id: int, data: TodoUpdate, owner: str) -> Todo:
+        async with self._session_factory() as session:
+            row = await session.get(TodoRow, todo_id)
+            if row is None or row.owner != owner:
                 raise TodoNotFoundError(todo_id)
             try:
+                nullable = {c.name: c.nullable for c in TodoRow.__table__.columns}
                 for k, v in data.model_dump(exclude_unset=True).items():
-                    if v is not None:
-                        setattr(row, k, v)
-                session.commit()
+                    if v is None and not nullable.get(k, False):
+                        continue  # 非空字段收到 null → 忽略
+                    setattr(row, k, v)
+                await session.commit()
             except IntegrityError as err:
-                session.rollback()
-                if "UNIQUE constraint failed" in str(err.orig):
+                await session.rollback()
+                if _is_title_conflict(err):
                     raise TodoTitleExistsError(f"标题'{data.title}'已存在") from err
                 raise
             return Todo.model_validate(row, from_attributes=True)
 
-    def delete(self, todo_id: int) -> None:
-        with self._session_factory() as session:
-            row = session.get(TodoRow, todo_id)
-            if row is None:
+    async def delete(self, todo_id: int, owner: str) -> None:
+        async with self._session_factory() as session:
+            row = await session.get(TodoRow, todo_id)
+            if row is None or row.owner != owner:
                 raise TodoNotFoundError(todo_id)
-            try:
-                session.delete(row)
-                session.commit()
-            except IntegrityError:
-                session.rollback()
-                raise
+            await session.delete(row)
+            await session.commit()

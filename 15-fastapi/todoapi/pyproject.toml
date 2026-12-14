@@ -8,8 +8,12 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "datetime>=6.0",
     "fastapi>=0.165.1",
-    "sqlalchemy>=2.1.10",
+    "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn[standard]>=0.55.0",
 ]
 
@@ -25,6 +29,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
     "httpx2>=2.17.1",
+    "pytest-asyncio>=1.5.0",
 ]
 
 # ---------- 工具链 ----------
@@ -33,6 +38,10 @@ dev = [
 line-length = 100
 target-version = "py314"
 src = ["src", "tests"]
+# 迁移脚本是 Alembic 机器生成的历史快照，改它的排版会让 git diff 分不清
+# 「结构变了」和「格式变了」。必须用 extend-exclude：
+# exclude 会「覆盖」默认排除列表（.venv / __pycache__ / dist 等），反而把 site-packages 扫进来。
+extend-exclude = ["migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
@@ -43,6 +52,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 testpaths = ["tests"]
 addopts = "-q --tb=short"
 pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = 'auto'
 
 [tool.basedpyright]
 typeCheckingMode = "standard"

@@ -101,3 +101,34 @@ async def test_patch_client_error_id(client: AsyncClient) -> None:
     assert r.status_code == 404
     body = r.json()
     assert body["detail"] == "todo 2 不存在"
+
+
+async def test_delete_missing_todo_returns_404(client: AsyncClient) -> None:
+    """删不存在的 id -> 404"""
+    r = await client.delete("/todos/9999")
+    assert r.status_code == 404
+
+
+async def test_cannot_delete_others_todo(raw_client: AsyncClient) -> None:
+    # 1) bob 删 alice 的 → 404
+    # 2) alice 自己还能读到它 → 200   ← 这条才是真正的断言
+    create_id = (
+        await raw_client.post(
+            "/todos",
+            json={"title": "alice 的私有任务"},  # 字段名按你的 schema 调整
+            headers={"Authorization": "Bearer alice-token"},
+        )
+    ).json()["id"]
+
+    delete_resp = await raw_client.delete(
+        f"/todos/{create_id}",
+        headers={"Authorization": "Bearer bob-token"},
+    )
+    assert delete_resp.status_code == 404
+
+    get_resp = await raw_client.get(
+        f"/todos/{create_id}",
+        headers={"Authorization": "Bearer alice-token"},
+    )
+    assert get_resp.status_code == 200
+    assert get_resp.json()["id"] == create_id

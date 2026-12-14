@@ -1,0 +1,26 @@
+# Python 字节码
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+
+# 工具缓存
+.pytest_cache/
+.ruff_cache/
+
+# 构建产物
+dist/
+build/
+*.egg-info/
+
+# 数据库文件（含各种备份后缀）
+*.db
+*.db.*
+
+# IDE
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db

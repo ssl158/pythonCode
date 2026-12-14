@@ -1,9 +1,36 @@
-function a(item, li = []) {
-    li.push(item)
-    return li
-}
-
-console.log(a(1))
-console.log(a(2))
-console.log(a(3))
-
+// //字符串方法
+// str = '1'
+// str.charAt()
+// str.charCodeAt()
+// String.fromCharCode()
+// str.replace()
+// str.toLowerCase()
+// str.toUpperCase()
+// str.substr()
+// str.substring()
+// str.split()
+// str.indexOf()
+// str.trim()
+// str.concat()
+// str.lastIndexOf()
+//
+// arr = []
+//
+// //数组方法
+// arr.join()
+// arr.splice()
+// arr.slice()
+// arr.concat()
+// arr.indexOf()
+// arr.reverse()
+// arr.push()
+// arr.unshift()
+// arr.pop()
+// arr.shift()
+// arr.format()
+// arr.map()
+// arr.filter()
+// arr.some()
+// arr.every()
+// arr.reduce()
+// arr.includes()

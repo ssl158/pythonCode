@@ -24,3 +24,9 @@ build/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 覆盖率产物
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
